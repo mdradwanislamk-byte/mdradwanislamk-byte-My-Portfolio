@@ -1,0 +1,1503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Md Radwan Islam Khan | Video Editor, Motion, Graphic & Data Specialist</title>
+  
+  <!-- Google Fonts: Anton, Great Vibes, Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Great+Vibes&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <style>
+    :root {
+      --bg-black: #070707;
+      --bg-panel: #0d0d0d;
+      --bg-card: #121212;
+      --red-primary: #d11919;
+      --red-bright: #ef2323;
+      --red-dark: #450a0a;
+      --text-white: #f5f5f5;
+      --text-muted: #8e8e93;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-black);
+      color: var(--text-white);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    .font-display {
+      font-family: 'Anton', sans-serif;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .sparkle {
+      display: inline-block;
+      color: var(--red-bright);
+      font-size: 1.1rem;
+      line-height: 1;
+    }
+
+    /* ================= TOP HEADER BAR ================= */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 32px;
+      max-width: 1280px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 20;
+    }
+
+    .top-role {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      line-height: 1.35;
+    }
+    .top-role span {
+      display: block;
+      color: var(--red-primary);
+    }
+    .top-role small {
+      display: block;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    .top-status {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--text-white);
+      cursor: pointer;
+      transition: color 0.3s;
+    }
+    .top-status:hover { color: var(--red-bright); }
+
+    /* ================= HERO SECTION ================= */
+    .hero {
+      position: relative;
+      min-height: 690px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border-subtle);
+      background: radial-gradient(circle at 55% 40%, rgba(185, 28, 28, 0.24) 0%, rgba(7, 7, 7, 1) 70%);
+    }
+
+    .hero-bg-word {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(7.5rem, 21vw, 22rem);
+      line-height: 0.85;
+      letter-spacing: -2px;
+      text-transform: uppercase;
+      background: linear-gradient(180deg, #e11d1d 0%, #8b0d0d 65%, rgba(7, 7, 7, 0.1) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      user-select: none;
+      white-space: nowrap;
+      z-index: 1;
+      width: 100%;
+      text-align: center;
+    }
+
+    /* Center Portrait Container */
+    .hero-portrait-wrap {
+      position: absolute;
+      bottom: 0;
+      left: 54%;
+      transform: translateX(-50%);
+      height: 92%;
+      width: 500px;
+      max-width: 92vw;
+      z-index: 2;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      overflow: hidden;
+      -webkit-mask-image: radial-gradient(ellipse 76% 62% at 50% 42%, #000 56%, transparent 96%);
+      mask-image: radial-gradient(ellipse 76% 62% at 50% 42%, #000 56%, transparent 96%);
+    }
+
+    .hero-portrait-wrap img.user-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 48% 50%;
+      transform: scale(1.42);
+      transform-origin: 48% 60%;
+      filter: contrast(1.14) saturate(0.84) brightness(0.92);
+      pointer-events: none;
+    }
+
+    .photo-picker-btn {
+      display: none;
+      position: absolute;
+      bottom: 85px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+      background: rgba(209, 25, 25, 0.85);
+      backdrop-filter: blur(6px);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.25);
+      padding: 8px 16px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      border-radius: 50px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.25s;
+    }
+    .photo-picker-btn:hover { background: var(--red-bright); }
+
+    .portrait-svg {
+      width: 100%;
+      height: 100%;
+      max-height: 600px;
+      filter: drop-shadow(0 0 35px rgba(209, 25, 25, 0.25));
+      pointer-events: none;
+    }
+
+    /* Hero Content Overlay Grid */
+    .hero-overlay {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 120px 32px 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 30px;
+      pointer-events: none;
+    }
+    .hero-overlay > * { pointer-events: auto; }
+
+    /* Left Hero Block */
+    .hero-left { max-width: 390px; }
+
+    .hello-script {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.3rem;
+      color: var(--text-white);
+      margin-bottom: -6px;
+      display: block;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.8);
+    }
+
+    .hero-name {
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(2.6rem, 4.3vw, 3.85rem);
+      line-height: 0.96;
+      text-transform: uppercase;
+      color: var(--text-white);
+      margin-bottom: 14px;
+      text-shadow: 0 4px 20px rgba(0,0,0,0.9);
+    }
+
+    .hero-subtitle {
+      font-family: 'Anton', sans-serif;
+      font-size: 1.15rem;
+      letter-spacing: 0.8px;
+      line-height: 1.2;
+      color: var(--red-bright);
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .hero-bio {
+      font-size: 0.8rem;
+      color: #b4b4b8;
+      line-height: 1.55;
+      margin-bottom: 20px;
+      background: rgba(7, 7, 7, 0.55);
+      backdrop-filter: blur(4px);
+      padding: 6px 8px 6px 0;
+      border-radius: 6px;
+      max-width: 330px;
+    }
+
+    .worldwide-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #d4d4d8;
+    }
+    .worldwide-badge i {
+      color: var(--red-primary);
+      font-size: 0.95rem;
+    }
+
+    /* Right Hero Block */
+    .hero-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 55px;
+    }
+
+    .hero-callout {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      max-width: 240px;
+      text-align: left;
+    }
+
+    .callout-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(0,0,0,0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--text-white);
+      font-size: 0.8rem;
+    }
+
+    .hero-callout p {
+      font-size: 0.78rem;
+      color: #d4d4d8;
+      line-height: 1.35;
+    }
+
+    .hero-stats {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      width: 190px;
+    }
+
+    .stat-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+    }
+    .stat-row:last-child { border-bottom: none; padding-bottom: 0; }
+
+    .stat-num {
+      font-family: 'Anton', sans-serif;
+      font-size: 2rem;
+      color: var(--red-primary);
+      line-height: 1;
+      min-width: 48px;
+    }
+
+    .stat-label {
+      font-size: 0.68rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      line-height: 1.3;
+    }
+
+    /* ================= SELECTED PROJECTS SECTION ================= */
+    .projects-section {
+      padding: 46px 0 54px;
+      border-bottom: 1px solid var(--border-subtle);
+      background: var(--bg-black);
+    }
+
+    .section-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    .section-title {
+      font-family: 'Anton', sans-serif;
+      font-size: 1.75rem;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+    }
+
+    .view-all-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      background: none;
+      border: none;
+      cursor: pointer;
+      transition: color 0.3s;
+    }
+    .view-all-btn:hover { color: var(--red-bright); }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .project-card { cursor: pointer; }
+    .project-card.hidden-project { display: none; }
+
+    .project-preview {
+      height: 195px;
+      background: #141416;
+      border: 1px solid var(--border-subtle);
+      overflow: hidden;
+      position: relative;
+      transition: border-color 0.3s, transform 0.3s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-card:hover .project-preview {
+      border-color: var(--red-primary);
+      transform: translateY(-4px);
+    }
+
+    .mock-topbar {
+      height: 22px;
+      background: #1c1c1f;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      display: flex;
+      align-items: center;
+      padding: 0 10px;
+      gap: 5px;
+    }
+    .mock-dot { width: 6px; height: 6px; border-radius: 50%; background: #3f3f46; }
+    .mock-dot.red { background: var(--red-primary); }
+
+    .mock-body {
+      flex: 1;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .mock-video-bg { background: linear-gradient(135deg, #18181b 0%, #3b0a0a 100%); }
+    .mock-graphic-bg { background: linear-gradient(135deg, #f4f4f5 0%, #d4d4d8 100%); color: #09090b; }
+    .mock-data-bg { background: linear-gradient(135deg, #09090b 0%, #1c1917 100%); }
+    .mock-motion-bg { background: linear-gradient(135deg, #0f172a 0%, #450a0a 100%); }
+
+    .timeline-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-top: auto;
+    }
+    .t-bar { height: 7px; border-radius: 2px; background: rgba(255,255,255,0.12); }
+    .t-bar.red { background: var(--red-primary); width: 70%; }
+    .t-bar.short { width: 45%; }
+
+    .project-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 12px;
+    }
+
+    .project-meta {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .project-num {
+      font-family: 'Anton', sans-serif;
+      font-size: 1.55rem;
+      color: var(--red-primary);
+      line-height: 1;
+    }
+
+    .project-titles h4 {
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .project-titles span {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    .project-arrow {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      transition: transform 0.3s, color 0.3s;
+    }
+    .project-card:hover .project-arrow {
+      color: var(--red-bright);
+      transform: translateX(4px);
+    }
+
+    /* ================= BENTO 3-COLUMN SECTION ================= */
+    .bento-section {
+      border-bottom: 1px solid var(--border-subtle);
+      background: var(--bg-black);
+    }
+
+    .bento-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1.05fr 0.85fr;
+      border-left: 1px solid var(--border-subtle);
+      border-right: 1px solid var(--border-subtle);
+    }
+
+    .bento-col {
+      padding: 42px 32px;
+      border-right: 1px solid var(--border-subtle);
+    }
+    .bento-col:last-child { border-right: none; }
+
+    .bento-heading {
+      font-family: 'Anton', sans-serif;
+      font-size: 1.6rem;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+
+    .sub-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--red-primary);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 14px;
+      display: block;
+    }
+
+    .edu-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+    .edu-item h4 { font-size: 0.85rem; font-weight: 600; margin-bottom: 2px; }
+    .edu-item p { font-size: 0.75rem; color: var(--text-muted); }
+    .edu-year {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--red-primary);
+      white-space: nowrap;
+    }
+
+    .skills-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .skill-pill {
+      padding: 7px 12px;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      background: #111113;
+      border: 1px solid rgba(255,255,255,0.12);
+      color: #e4e4e7;
+      transition: all 0.25s;
+    }
+    .skill-pill:hover {
+      border-color: var(--red-primary);
+      background: rgba(209, 25, 25, 0.12);
+      color: #fff;
+    }
+    .skill-pill.highlight { border-color: rgba(209, 25, 25, 0.45); }
+
+    .process-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      position: relative;
+    }
+
+    .process-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      position: relative;
+    }
+
+    .process-num {
+      font-family: 'Anton', sans-serif;
+      font-size: 1rem;
+      color: var(--red-primary);
+      min-width: 22px;
+      padding-top: 6px;
+    }
+
+    .process-icon-wrap {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .process-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(209, 25, 25, 0.45);
+      background: rgba(209, 25, 25, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      color: var(--text-white);
+      z-index: 2;
+    }
+
+    .process-step:not(:last-child) .process-icon-wrap::after {
+      content: '';
+      position: absolute;
+      top: 34px;
+      width: 1px;
+      height: 32px;
+      background: rgba(255,255,255,0.12);
+    }
+
+    .process-text h4 {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-bottom: 3px;
+    }
+    .process-text p {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .quote-col {
+      background: radial-gradient(circle at 25% 20%, #7f1212 0%, #2a0606 60%, #110303 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .quote-mark {
+      font-family: 'Anton', sans-serif;
+      font-size: 4rem;
+      line-height: 0.8;
+      color: rgba(239, 68, 68, 0.55);
+      margin-bottom: 16px;
+    }
+
+    .quote-text {
+      font-size: 1.05rem;
+      font-weight: 400;
+      line-height: 1.55;
+      color: #f4f4f5;
+      margin-bottom: 24px;
+    }
+
+    .quote-signature {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.2rem;
+      color: rgba(255,255,255,0.88);
+      margin-bottom: 40px;
+    }
+
+    .quote-bottom {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.7);
+      line-height: 1.5;
+    }
+
+    /* ================= FOOTER / CONTACT SECTION ================= */
+    .footer-section {
+      padding: 56px 0;
+      background: linear-gradient(180deg, #070707 0%, #0b0b0d 100%);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr 0.95fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .footer-cta h2 {
+      font-family: 'Anton', sans-serif;
+      font-size: 2.6rem;
+      line-height: 1;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .footer-cta p {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      max-width: 280px;
+      margin-bottom: 28px;
+      line-height: 1.55;
+    }
+
+    .freelance-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--red-primary);
+      cursor: pointer;
+      background: none;
+      border: none;
+      transition: gap 0.3s;
+    }
+    .freelance-btn:hover { gap: 14px; color: var(--red-bright); }
+
+    .freelance-btn .circle-arrow {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 1px solid var(--red-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.65rem;
+    }
+
+    .contact-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .contact-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 0.85rem;
+      color: #d4d4d8;
+      transition: color 0.25s;
+    }
+    .contact-row:hover { color: #fff; }
+    .contact-row:last-child { border-bottom: none; padding-bottom: 0; }
+
+    .contact-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid rgba(209, 25, 25, 0.5);
+      background: rgba(209, 25, 25, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--red-primary);
+      font-size: 0.82rem;
+      flex-shrink: 0;
+    }
+
+    .laptop-mockup-wrap {
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-end;
+      gap: 14px;
+      position: relative;
+    }
+
+    .coffee-mug {
+      width: 38px;
+      height: 44px;
+      background: linear-gradient(90deg, #18181b, #27272a);
+      border-radius: 4px 4px 10px 10px;
+      border: 1px solid rgba(255,255,255,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Anton', sans-serif;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      position: relative;
+    }
+    .coffee-mug::before {
+      content: '';
+      position: absolute;
+      left: -8px;
+      top: 10px;
+      width: 8px;
+      height: 18px;
+      border: 2px solid #27272a;
+      border-right: none;
+      border-radius: 6px 0 0 6px;
+    }
+
+    .laptop { width: 240px; }
+
+    .laptop-screen {
+      background: #0a0a0c;
+      border: 4px solid #222226;
+      border-radius: 8px 8px 0 0;
+      height: 145px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      background-image: radial-gradient(circle at 80% 30%, rgba(209, 25, 25, 0.35), transparent 60%);
+    }
+
+    .laptop-screen h5 {
+      font-family: 'Anton', sans-serif;
+      font-size: 0.95rem;
+      line-height: 1.05;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .laptop-screen h5 span { color: var(--red-bright); }
+
+    .laptop-base {
+      height: 9px;
+      background: linear-gradient(180deg, #3f3f46, #18181b);
+      border-radius: 0 0 8px 8px;
+      width: 112%;
+      margin-left: -6%;
+    }
+
+    /* ================= MODALS ================= */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.86);
+      backdrop-filter: blur(8px);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-box {
+      background: #111113;
+      border: 1px solid rgba(209, 25, 25, 0.4);
+      max-width: 500px;
+      width: 100%;
+      padding: 32px;
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 18px;
+      font-size: 1.4rem;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+    .modal-close:hover { color: #fff; }
+
+    .modal-input {
+      width: 100%;
+      padding: 12px 14px;
+      background: #09090b;
+      border: 1px solid var(--border-subtle);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.85rem;
+      margin-bottom: 12px;
+      outline: none;
+    }
+    .modal-input:focus { border-color: var(--red-primary); }
+
+    .btn-red {
+      background: var(--red-primary);
+      color: #fff;
+      border: none;
+      padding: 12px 24px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-red:hover { background: var(--red-bright); }
+
+    .btn-whatsapp {
+      background: #16a34a;
+      color: #fff;
+      border: none;
+      padding: 11px 20px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      margin-top: 10px;
+      transition: background 0.25s;
+    }
+    .btn-whatsapp:hover { background: #15803d; }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 1024px) {
+      .projects-grid { grid-template-columns: repeat(2, 1fr); }
+      .bento-grid { grid-template-columns: 1fr 1fr; }
+      .quote-col { grid-column: span 2; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .laptop-mockup-wrap { grid-column: span 2; justify-content: flex-start; }
+    }
+
+    @media (max-width: 768px) {
+      .container, .top-bar, .hero-overlay { padding-left: 20px; padding-right: 20px; }
+      .hero { min-height: auto; padding-top: 20px; }
+      .hero-bg-word { font-size: 22vw; top: 25px; }
+      .hero-portrait-wrap {
+        position: relative;
+        left: auto;
+        transform: none;
+        margin: 40px auto -30px;
+        height: 380px;
+        width: 320px;
+      }
+      .hero-overlay {
+        flex-direction: column;
+        align-items: flex-start;
+        padding-top: 10px;
+        gap: 35px;
+      }
+      .hero-left { max-width: 100%; }
+      .hero-right {
+        width: 100%;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 24px;
+      }
+      .projects-grid { grid-template-columns: 1fr; }
+      .bento-grid { grid-template-columns: 1fr; border: none; }
+      .bento-col { border-right: none; border-bottom: 1px solid var(--border-subtle); padding: 32px 20px; }
+      .quote-col { grid-column: span 1; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .laptop-mockup-wrap { grid-column: span 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP HEADER BAR -->
+  <header class="top-bar">
+    <div class="top-role">
+      <span>VIDEO EDITOR & MOTION DESIGNER</span>
+      <small>GRAPHIC • EXCEL • POWERPOINT</small>
+    </div>
+    <div class="top-status" onclick="openContactModal()">
+      AVAILABLE FOR FREELANCE <span class="sparkle">✦</span>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <div class="hero-bg-word">PORTFOLIO</div>
+
+    <!-- Center Portrait Container -->
+    <div class="hero-portrait-wrap" id="portraitWrap">
+      <img id="heroPhoto" class="user-photo" src="radwan.png" alt="Md Radwan Islam Khan" onerror="handleMissingPhoto()" />
+
+      <svg id="fallbackSvg" class="portrait-svg" style="display:none;" viewBox="0 0 400 520" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="suitGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#1f1f23"/>
+            <stop offset="50%" stop-color="#0e0e10"/>
+            <stop offset="100%" stop-color="#050505"/>
+          </linearGradient>
+          <linearGradient id="rimLight" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#ef2323" stop-opacity="0.7"/>
+            <stop offset="20%" stop-color="#18181b" stop-opacity="0"/>
+            <stop offset="85%" stop-color="#18181b" stop-opacity="0"/>
+            <stop offset="100%" stop-color="#ef2323" stop-opacity="0.5"/>
+          </linearGradient>
+        </defs>
+        <path d="M40,520 C45,380 95,330 155,310 L175,275 L225,275 L245,310 C305,330 355,380 360,520 Z" fill="url(#suitGrad)" stroke="url(#rimLight)" stroke-width="2.5"/>
+        <polygon points="160,312 200,430 240,312 222,295 200,350 178,295" fill="#09090b" stroke="#27272a" stroke-width="1"/>
+        <path d="M172,225 L172,290 C172,305 228,305 228,290 L228,225 Z" fill="#18181b"/>
+        <ellipse cx="200" cy="170" rx="58" ry="72" fill="#161619" stroke="url(#rimLight)" stroke-width="2"/>
+        <path d="M138,165 C135,110 165,80 205,82 C245,84 268,115 260,165 C255,140 235,122 200,124 C165,126 148,140 138,165 Z" fill="#0c0c0e"/>
+      </svg>
+
+      <input type="file" id="photoFileInput" accept="image/*" style="display:none;" onchange="previewSelectedPhoto(event)" />
+      <button id="photoPickerBtn" class="photo-picker-btn" onclick="document.getElementById('photoFileInput').click()">
+        <i class="fa-solid fa-camera"></i> Select Your Photo
+      </button>
+    </div>
+
+    <!-- Foreground Left & Right Details -->
+    <div class="hero-overlay">
+      <div class="hero-left">
+        <span class="hello-script">Hello, I'm</span>
+        <h1 class="hero-name">MD RADWAN<br>ISLAM KHAN</h1>
+        <div class="hero-subtitle">
+          VIDEO EDITOR &<br>MOTION DESIGNER
+        </div>
+        <p class="hero-bio">
+          I craft high-retention videos, dynamic motion graphics, clean brand visuals, and smart Excel dashboards & PowerPoint decks that combine creativity with strategy.
+        </p>
+        <div class="worldwide-badge">
+          <i class="fa-solid fa-globe"></i> AVAILABLE WORLDWIDE
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="hero-callout">
+          <div class="callout-icon"><i class="fa-solid fa-plus"></i></div>
+          <p>Turning raw footage, ideas & data into impactful visual experiences.</p>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-row">
+            <div class="stat-num">3+</div>
+            <div class="stat-label">YEARS<br>EXPERIENCE</div>
+          </div>
+          <div class="stat-row">
+            <div class="stat-num">50+</div>
+            <div class="stat-label">PROJECTS<br>COMPLETED</div>
+          </div>
+          <div class="stat-row">
+            <div class="stat-num">25+</div>
+            <div class="stat-label">HAPPY<br>CLIENTS</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SELECTED PROJECTS SECTION -->
+  <section class="projects-section" id="projects">
+    <div class="container">
+      <div class="section-top-row">
+        <h2 class="section-title">SELECTED PROJECTS</h2>
+        <button class="view-all-btn" onclick="toggleAllProjects(this)">
+          <span>VIEW ALL PROJECTS</span> <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </div>
+
+      <div class="projects-grid">
+        <!-- Project 01 -->
+        <div class="project-card" onclick="openProjectModal('01', 'COMMERCIAL REEL & MOTION', 'Video Editing & After Effects', 'Premiere Pro ও After Effects ব্যবহার করে তৈরি হাই-পেস প্রোমোশনাল ভিডিও, সাউন্ড ডিজাইন, স্পিড র‍্যাম্পিং এবং সিনেম্যাটিক কালার গ্রেডিং।')">
+          <div class="project-preview">
+            <div class="mock-topbar"><span class="mock-dot red"></span><span class="mock-dot"></span><span class="mock-dot"></span></div>
+            <div class="mock-body mock-video-bg">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span style="font-family:'Anton'; font-size:1.1rem; letter-spacing:1px;">CINEMATIC<br><span style="color:#ef2323;">EDITING REEL</span></span>
+                <i class="fa-solid fa-circle-play" style="font-size:2rem; color:#ef2323;"></i>
+              </div>
+              <div class="timeline-bars">
+                <div class="t-bar red"></div>
+                <div class="t-bar"></div>
+                <div class="t-bar short"></div>
+              </div>
+            </div>
+          </div>
+          <div class="project-footer">
+            <div class="project-meta">
+              <span class="project-num">01</span>
+              <div class="project-titles">
+                <h4>COMMERCIAL REEL</h4>
+                <span>VIDEO EDITING & MOTION</span>
+              </div>
+            </div>
+            <i class="fa-solid fa-arrow-right project-arrow"></i>
+          </div>
+        </div>
+
+        <!-- Project 02 -->
+        <div class="project-card" onclick="openProjectModal('02', 'BRAND & VISUAL IDENTITY', 'Graphic Design (PS & AI)', 'Photoshop ও Illustrator-এ ডিজাইন করা মিনিমাল ব্র্যান্ড আইডেন্টিটি, প্রোডাক্ট ব্যানার এবং হাই-সিটিআর সোশ্যাল মিডিয়া পোস্টার।')">
+          <div class="project-preview">
+            <div class="mock-topbar"><span class="mock-dot red"></span><span class="mock-dot"></span><span class="mock-dot"></span></div>
+            <div class="mock-body mock-graphic-bg">
+              <span style="font-size:0.65rem; font-weight:700; letter-spacing:1px; color:#dc2626;">BRAND KIT 2026</span>
+              <div style="font-family:'Anton'; font-size:1.45rem; line-height:1.05; margin:6px 0;">TIMELESS<br>VISUAL<br>IDENTITY</div>
+              <div style="display:flex; gap:6px; margin-top:auto;">
+                <span style="width:18px; height:18px; background:#09090b; border-radius:3px;"></span>
+                <span style="width:18px; height:18px; background:#d11919; border-radius:3px;"></span>
+                <span style="width:18px; height:18px; background:#71717a; border-radius:3px;"></span>
+              </div>
+            </div>
+          </div>
+          <div class="project-footer">
+            <div class="project-meta">
+              <span class="project-num">02</span>
+              <div class="project-titles">
+                <h4>BRAND STUDIO</h4>
+                <span>GRAPHIC & THUMBNAIL DESIGN</span>
+              </div>
+            </div>
+            <i class="fa-solid fa-arrow-right project-arrow"></i>
+          </div>
+        </div>
+
+        <!-- Project 03 -->
+        <div class="project-card" onclick="openProjectModal('03', 'KPI DASHBOARD & PITCH DECK', 'MS Excel & PowerPoint', 'এক্সেলের অ্যাডভান্সড ফর্মুলা ও পিভট টেবিল দিয়ে অটোমেটেড সেলস ড্যাশবোর্ড এবং পাওয়ারপয়েন্টে মর্ফ ট্রানজিশনসহ কর্পোরেট প্রেজেন্টেশন।')">
+          <div class="project-preview">
+            <div class="mock-topbar"><span class="mock-dot red"></span><span class="mock-dot"></span><span class="mock-dot"></span></div>
+            <div class="mock-body mock-data-bg">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+                <span style="font-family:'Anton'; font-size:1.15rem; line-height:1.1;">DATA &<br>PITCH <span style="color:#ef2323;">DECK</span></span>
+                <i class="fa-solid fa-chart-column" style="font-size:1.5rem; color:#22c55e;"></i>
+              </div>
+              <div style="display:flex; align-items:flex-end; gap:8px; height:52px; margin-top:auto;">
+                <div style="flex:1; height:40%; background:#27272a;"></div>
+                <div style="flex:1; height:70%; background:#52525b;"></div>
+                <div style="flex:1; height:55%; background:#27272a;"></div>
+                <div style="flex:1; height:95%; background:#d11919;"></div>
+                <div style="flex:1; height:80%; background:#22c55e;"></div>
+              </div>
+            </div>
+          </div>
+          <div class="project-footer">
+            <div class="project-meta">
+              <span class="project-num">03</span>
+              <div class="project-titles">
+                <h4>CORPORATE INSIGHTS</h4>
+                <span>EXCEL DASHBOARD & PPT DECK</span>
+              </div>
+            </div>
+            <i class="fa-solid fa-arrow-right project-arrow"></i>
+          </div>
+        </div>
+
+        <!-- Extra Project 04 -->
+        <div class="project-card hidden-project" onclick="openProjectModal('04', 'KINETIC MOTION & LOGO REVEAL', 'After Effects Motion Design', 'ব্র্যান্ড লোগো অ্যানিমেশন, কাইনেটিক টাইপোগ্রাফি এবং এক্সপ্লেইনার ভিডিও।')">
+          <div class="project-preview">
+            <div class="mock-topbar"><span class="mock-dot red"></span><span class="mock-dot"></span></div>
+            <div class="mock-body mock-motion-bg">
+              <span style="font-family:'Anton'; font-size:1.25rem;">3D & KINETIC<br><span style="color:#ef2323;">ANIMATION</span></span>
+              <i class="fa-solid fa-wand-magic-sparkles" style="font-size:1.8rem; color:#ef2323; align-self:flex-end;"></i>
+            </div>
+          </div>
+          <div class="project-footer">
+            <div class="project-meta">
+              <span class="project-num">04</span>
+              <div class="project-titles">
+                <h4>MOTION GRAPHICS</h4>
+                <span>AFTER EFFECTS & VFX</span>
+              </div>
+            </div>
+            <i class="fa-solid fa-arrow-right project-arrow"></i>
+          </div>
+        </div>
+
+        <!-- Extra Project 05 -->
+        <div class="project-card hidden-project" onclick="openProjectModal('05', 'AUTOMATED FINANCIAL TRACKER', 'Microsoft Excel Automation', 'ডাইনামিক XLOOKUP, Pivot Tables এবং অটোমেটেড মাসিক রিপোর্ট সিস্টেম।')">
+          <div class="project-preview">
+            <div class="mock-topbar"><span class="mock-dot red"></span><span class="mock-dot"></span></div>
+            <div class="mock-body mock-data-bg">
+              <span style="font-family:'Anton'; font-size:1.25rem;">EXCEL <span style="color:#22c55e;">AUTOMATION</span></span>
+              <i class="fa-solid fa-table" style="font-size:1.8rem; color:#22c55e; align-self:flex-end;"></i>
+            </div>
+          </div>
+          <div class="project-footer">
+            <div class="project-meta">
+              <span class="project-num">05</span>
+              <div class="project-titles">
+                <h4>FINANCIAL TRACKER</h4>
+                <span>MS EXCEL & DATA ANALYTICS</span>
+              </div>
+            </div>
+            <i class="fa-solid fa-arrow-right project-arrow"></i>
+          </div>
+        </div>
+
+        <!-- Extra Project 06 -->
+        <div class="project-card hidden-project" onclick="openProjectModal('06', 'INVESTOR PITCH PRESENTATION', 'Microsoft PowerPoint Design', 'মর্ফ ট্রানজিশন, কাস্টম ইনফোগ্রাফিক্স ও বিজনেস রোডম্যাপসহ ২৫ স্লাইডের প্রেজেন্টেশন।')">
+          <div class="project-preview">
+            <div class="mock-topbar"><span class="mock-dot red"></span><span class="mock-dot"></span></div>
+            <div class="mock-body mock-video-bg">
+              <span style="font-family:'Anton'; font-size:1.25rem;">STARTUP <span style="color:#f97316;">SLIDES</span></span>
+              <i class="fa-solid fa-file-powerpoint" style="font-size:1.8rem; color:#f97316; align-self:flex-end;"></i>
+            </div>
+          </div>
+          <div class="project-footer">
+            <div class="project-meta">
+              <span class="project-num">06</span>
+              <div class="project-titles">
+                <h4>INVESTOR DECK</h4>
+                <span>POWERPOINT MORPH & SLIDES</span>
+              </div>
+            </div>
+            <i class="fa-solid fa-arrow-right project-arrow"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3-COLUMN BENTO SECTION -->
+  <section class="bento-section">
+    <div class="container" style="padding: 0;">
+      <div class="bento-grid">
+        
+        <!-- COLUMN 1: EDUCATION & SKILLS -->
+        <div class="bento-col">
+          <h3 class="bento-heading">EDUCATION & SKILLS</h3>
+
+          <span class="sub-label">EDUCATION & TRAINING</span>
+          <div class="edu-item">
+            <div>
+              <h4>Creative Media & Visual Design</h4>
+              <p>Video Editing & Motion Graphics</p>
+            </div>
+            <span class="edu-year">CERTIFIED</span>
+          </div>
+          <div class="edu-item" style="margin-bottom: 28px;">
+            <div>
+              <h4>Data Analytics & Office Suite</h4>
+              <p>Advanced MS Excel & PowerPoint</p>
+            </div>
+            <span class="edu-year">PRO LEVEL</span>
+          </div>
+
+          <span class="sub-label">CORE SKILLS & TOOLS</span>
+          <div class="skills-wrap">
+            <span class="skill-pill highlight">VIDEO EDITING</span>
+            <span class="skill-pill highlight">MOTION DESIGN</span>
+            <span class="skill-pill highlight">GRAPHIC DESIGN</span>
+            <span class="skill-pill highlight">MS EXCEL</span>
+            <span class="skill-pill highlight">POWERPOINT</span>
+            <span class="skill-pill">PREMIERE PRO</span>
+            <span class="skill-pill">AFTER EFFECTS</span>
+            <span class="skill-pill">DAVINCI RESOLVE</span>
+            <span class="skill-pill">PHOTOSHOP</span>
+            <span class="skill-pill">ILLUSTRATOR</span>
+            <span class="skill-pill">EXCEL DASHBOARDS</span>
+            <span class="skill-pill">PITCH DECKS</span>
+          </div>
+        </div>
+
+        <!-- COLUMN 2: WORK PROCESS -->
+        <div class="bento-col">
+          <h3 class="bento-heading">WORK PROCESS</h3>
+
+          <div class="process-list">
+            <div class="process-step">
+              <span class="process-num">01</span>
+              <div class="process-icon-wrap">
+                <div class="process-icon"><i class="fa-solid fa-magnifying-glass"></i></div>
+              </div>
+              <div class="process-text">
+                <h4>DISCOVER</h4>
+                <p>Understanding project goals, audience, raw footage, or spreadsheet datasets.</p>
+              </div>
+            </div>
+
+            <div class="process-step">
+              <span class="process-num">02</span>
+              <div class="process-icon-wrap">
+                <div class="process-icon"><i class="fa-regular fa-lightbulb"></i></div>
+              </div>
+              <div class="process-text">
+                <h4>CONCEPT & STRUCTURE</h4>
+                <p>Storyboarding motion scenes, visual layouts, or planning data dashboards.</p>
+              </div>
+            </div>
+
+            <div class="process-step">
+              <span class="process-num">03</span>
+              <div class="process-icon-wrap">
+                <div class="process-icon"><i class="fa-solid fa-pen-nib"></i></div>
+              </div>
+              <div class="process-text">
+                <h4>EDIT & DESIGN</h4>
+                <p>Cutting videos, animating motion graphics, designing branding & clean slides.</p>
+              </div>
+            </div>
+
+            <div class="process-step">
+              <span class="process-num">04</span>
+              <div class="process-icon-wrap">
+                <div class="process-icon"><i class="fa-solid fa-sliders"></i></div>
+              </div>
+              <div class="process-text">
+                <h4>REFINE & AUTOMATE</h4>
+                <p>Color grading, sound mixing, Excel formula automation & morph transitions.</p>
+              </div>
+            </div>
+
+            <div class="process-step">
+              <span class="process-num">05</span>
+              <div class="process-icon-wrap">
+                <div class="process-icon"><i class="fa-regular fa-paper-plane"></i></div>
+              </div>
+              <div class="process-text">
+                <h4>DELIVER</h4>
+                <p>Final rendering, revisions, and delivering ready-to-publish source files.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- COLUMN 3: RED QUOTE PANEL -->
+        <div class="bento-col quote-col">
+          <div>
+            <div class="quote-mark">“</div>
+            <p class="quote-text">
+              Great visuals and clear data don't just look impressive—they tell a story that moves people.
+            </p>
+            <div class="quote-signature">Radwan Khan</div>
+          </div>
+
+          <div class="quote-bottom">
+            LET'S CREATE<br>SOMETHING GREAT<br>TOGETHER.<br>
+            <span class="sparkle" style="margin-top:8px;">✦</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER / LET'S WORK TOGETHER -->
+  <footer class="footer-section" id="contact">
+    <div class="container">
+      <div class="footer-grid">
+        
+        <div class="footer-cta">
+          <h2>LET'S WORK<br>TOGETHER <span class="sparkle" style="font-size:1.5rem; vertical-align:middle;">✦</span></h2>
+          <p>
+            I'm currently open for freelance projects and full-time collaborations in video editing, motion/graphic design, and Excel/PowerPoint solutions.
+          </p>
+          <button class="freelance-btn" onclick="openContactModal()">
+            <span class="circle-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+            AVAILABLE FOR FREELANCE
+          </button>
+        </div>
+
+        <!-- Contact Details -->
+        <div class="contact-list">
+          <a href="mailto:mdf45418@gmail.com" class="contact-row">
+            <span class="contact-icon"><i class="fa-regular fa-envelope"></i></span>
+            <span>mdf45418@gmail.com</span>
+          </a>
+          <a href="https://wa.me/8801838967248" target="_blank" rel="noopener noreferrer" class="contact-row">
+            <span class="contact-icon"><i class="fa-brands fa-whatsapp"></i></span>
+            <span>01838967248</span>
+          </a>
+          <a href="tel:+8801717346998" class="contact-row">
+            <span class="contact-icon"><i class="fa-solid fa-phone"></i></span>
+            <span>01717346998</span>
+          </a>
+          <div class="contact-row">
+            <span class="contact-icon"><i class="fa-solid fa-location-dot"></i></span>
+            <span>Bangladesh</span>
+          </div>
+        </div>
+
+        <div class="laptop-mockup-wrap">
+          <div class="coffee-mug">RK</div>
+          <div class="laptop">
+            <div class="laptop-screen">
+              <h5>RADWAN<br><span>VISUAL</span><br>STUDIO</h5>
+              <div style="display:flex; gap:4px; align-items:center;">
+                <span style="width:18px; height:4px; background:var(--red-primary);"></span>
+                <span style="width:32px; height:4px; background:#27272a;"></span>
+                <span style="font-size:0.55rem; color:var(--text-muted); margin-left:auto;">2026</span>
+              </div>
+            </div>
+            <div class="laptop-base"></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </footer>
+
+  <!-- PROJECT DETAILS MODAL -->
+  <div class="modal" id="projectModal" onclick="closeModals(event)">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <span class="modal-close" onclick="closeAllModals()">&times;</span>
+      <span id="pNum" style="font-family:'Anton'; font-size:2rem; color:var(--red-primary);"></span>
+      <div id="pCat" style="font-size:0.72rem; letter-spacing:1.2px; text-transform:uppercase; color:var(--red-bright); margin-bottom:6px;"></div>
+      <h3 id="pTitle" class="font-display" style="font-size:1.7rem; margin-bottom:12px;"></h3>
+      <p id="pDesc" style="font-size:0.88rem; color:#b4b4b8; margin-bottom:24px; line-height:1.6;"></p>
+      <button class="btn-red" onclick="closeAllModals(); openContactModal();">
+        HIRE FOR SIMILAR WORK <i class="fa-solid fa-arrow-right"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- CONTACT MODAL -->
+  <div class="modal" id="contactModal" onclick="closeModals(event)">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <span class="modal-close" onclick="closeAllModals()">&times;</span>
+      <h3 class="font-display" style="font-size:1.8rem; margin-bottom:6px;">CONTACT RADWAN</h3>
+      <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:20px;">প্রজেক্ট সম্পর্কে বিস্তারিত নিচে লিখুন অথবা সরাসরি যোগাযোগ করুন: <strong style="color:#fff;">01838967248</strong></p>
+      
+      <form onsubmit="submitForm(event)">
+        <input type="text" id="senderName" class="modal-input" placeholder="আপনার নাম (Your Name)" required />
+        <input type="email" id="senderEmail" class="modal-input" placeholder="ইমেইল (Your Email)" required />
+        <select id="serviceType" class="modal-input" required>
+          <option value="" disabled selected>সার্ভিস সিলেক্ট করুন...</option>
+          <option>Video Editing</option>
+          <option>Motion Design</option>
+          <option>Graphic Design</option>
+          <option>Microsoft Excel Dashboard / Data</option>
+          <option>PowerPoint Presentation</option>
+        </select>
+        <textarea rows="3" id="senderMsg" class="modal-input" placeholder="প্রজেক্ট সম্পর্কে সংক্ষেপে লিখুন..." required></textarea>
+        <button type="submit" class="btn-red" style="width:100%; justify-content:center;">
+          SEND VIA EMAIL <i class="fa-solid fa-paper-plane"></i>
+        </button>
+        <a href="https://wa.me/8801838967248" target="_blank" rel="noopener noreferrer" class="btn-whatsapp">
+          <i class="fa-brands fa-whatsapp" style="font-size:1rem;"></i> CHAT ON WHATSAPP (01838967248)
+        </a>
+        <div id="msgSent" style="display:none; margin-top:12px; color:#4ade80; font-size:0.82rem; text-align:center;">
+          ধন্যবাদ! আপনার মেসেজটি তৈরি হয়েছে — ইমেইল অ্যাপ ওপেন হচ্ছে।
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Handle missing radwan.png gracefully
+    function handleMissingPhoto() {
+      document.getElementById('heroPhoto').style.display = 'none';
+      document.getElementById('fallbackSvg').style.display = 'block';
+      document.getElementById('photoPickerBtn').style.display = 'inline-flex';
+    }
+
+    // Preview user photo immediately from device
+    function previewSelectedPhoto(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const img = document.getElementById('heroPhoto');
+      img.src = URL.createObjectURL(file);
+      img.style.display = 'block';
+      document.getElementById('fallbackSvg').style.display = 'none';
+      document.getElementById('photoPickerBtn').style.display = 'none';
+    }
+
+    // Toggle View All Projects (3 <-> 6)
+    let showingAll = false;
+    function toggleAllProjects(btn) {
+      showingAll = !showingAll;
+      const hiddenCards = document.querySelectorAll('.hidden-project');
+      hiddenCards.forEach(card => {
+        card.style.display = showingAll ? 'block' : 'none';
+      });
+      btn.querySelector('span').innerText = showingAll ? 'SHOW LESS PROJECTS' : 'VIEW ALL PROJECTS';
+    }
+
+    // Project Details Modal
+    function openProjectModal(num, title, cat, desc) {
+      document.getElementById('pNum').innerText = num;
+      document.getElementById('pTitle').innerText = title;
+      document.getElementById('pCat').innerText = cat;
+      document.getElementById('pDesc').innerText = desc;
+      document.getElementById('projectModal').style.display = 'flex';
+    }
+
+    // Contact Modal
+    function openContactModal() {
+      document.getElementById('contactModal').style.display = 'flex';
+    }
+
+    function closeAllModals() {
+      document.getElementById('projectModal').style.display = 'none';
+      document.getElementById('contactModal').style.display = 'none';
+    }
+
+    function closeModals(e) {
+      if (e.target.classList.contains('modal')) {
+        closeAllModals();
+      }
+    }
+
+    // Send Message via Email Client
+    function submitForm(e) {
+      e.preventDefault();
+      const name = document.getElementById('senderName').value;
+      const email = document.getElementById('senderEmail').value;
+      const service = document.getElementById('serviceType').value;
+      const message = document.getElementById('senderMsg').value;
+
+      const subject = encodeURIComponent(`Project Inquiry: ${service} - from ${name}`);
+      const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\nService: ${service}\n\nMessage:\n${message}`);
+
+      document.getElementById('msgSent').style.display = 'block';
+      window.location.href = `mailto:mdf45418@gmail.com?subject=${subject}&body=${body}`;
+
+      e.target.reset();
+      setTimeout(() => {
+        document.getElementById('msgSent').style.display = 'none';
+        closeAllModals();
+      }, 2500);
+    }
+  </script>
+</body>
+</html>
